@@ -14,7 +14,15 @@ The project follows Semantic Versioning.
 - Configurable pricing catalogs
 - Budget-aware model selection
 
-## [0.1.1] - Unreleased
+## [0.1.1] - 2026-12-27
+
+### Added
+
+- Public PyPI distribution as llm-finops.
+- GitHub Actions Trusted Publishing using OIDC.
+- Isolated package installation validation.
+- Public SDK and CLI installation verification.
+- PyPI installation instructions and package badges.
 
 ### Changed
 

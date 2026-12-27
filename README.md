@@ -1,8 +1,10 @@
 # LLM Cost Optimizer
 
 [![CI](https://github.com/anujagrawal4/llm-cost-optimizer/actions/workflows/ci.yml/badge.svg)](https://github.com/anujagrawal4/llm-cost-optimizer/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
-![Version](https://img.shields.io/badge/version-0.1.1-blue)
+[![PyPI](https://img.shields.io/pypi/v/llm-finops)](https://pypi.org/project/llm-finops/)
+[![Python](https://img.shields.io/pypi/pyversions/llm-finops)](https://pypi.org/project/llm-finops/)
+[![Downloads](https://img.shields.io/pypi/dm/llm-finops)](https://pypi.org/project/llm-finops/)
+[![License](https://img.shields.io/github/license/anujagrawal4/llm-cost-optimizer)](LICENSE)
 ![Dependencies](https://img.shields.io/badge/runtime_dependencies-zero-brightgreen)
 
 **Estimate, compare and optimize LLM API costs across multiple AI providers.**
@@ -89,6 +91,34 @@ require catalog updates unless already represented in the pricing rules.
 See [Pricing methodology](docs/PRICING.md).
 
 ## Installation
+
+### Install from PyPI
+
+```bash
+pip install llm-finops
+```
+
+Requires Python 3.11 or later.
+
+### Try without permanent installation
+
+```bash
+uvx --from llm-finops llm-cost models
+```
+
+### Verify installation
+
+```bash
+llm-cost --help
+```
+
+| Interface | Name |
+|---|---|
+| PyPI distribution | `llm-finops` |
+| Python import | `llm_cost_optimizer` |
+| CLI command | `llm-cost` |
+
+[View package on PyPI](https://pypi.org/project/llm-finops/)
 
 ### Install from source with pip
 
