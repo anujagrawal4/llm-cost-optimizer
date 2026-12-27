@@ -55,7 +55,6 @@ jobs:
         os:
           - ubuntu-latest
           - windows-latest
-          - macos-latest
         python:
           - "3.11"
           - "3.12"
@@ -92,11 +91,85 @@ jobs:
       - name: Verify comparison
         run: uv run --no-sync llm-cost compare --input 2000 --output 500 --csv
 
+  macos-tests:
+    name: macOS / Python 3.11 - 3.14
+    runs-on: macos-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+        with:
+          enable-cache: true
+
+      - name: Validate Python 3.11
+        if: ${{ !cancelled() }}
+        env:
+          UV_PYTHON: "3.11"
+          UV_PROJECT_ENVIRONMENT: .venv-3.11
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv python install 3.11
+          uv sync --locked --python 3.11
+          uv run --no-sync python --version
+          uv run --no-sync pytest --cov-fail-under=100
+          uv run --no-sync llm-cost models --json
+          uv run --no-sync llm-cost compare --input 2000 --output 500 --csv
+
+      - name: Validate Python 3.12
+        if: ${{ !cancelled() }}
+        env:
+          UV_PYTHON: "3.12"
+          UV_PROJECT_ENVIRONMENT: .venv-3.12
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv python install 3.12
+          uv sync --locked --python 3.12
+          uv run --no-sync python --version
+          uv run --no-sync pytest --cov-fail-under=100
+          uv run --no-sync llm-cost models --json
+          uv run --no-sync llm-cost compare --input 2000 --output 500 --csv
+
+      - name: Validate Python 3.13
+        if: ${{ !cancelled() }}
+        env:
+          UV_PYTHON: "3.13"
+          UV_PROJECT_ENVIRONMENT: .venv-3.13
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv python install 3.13
+          uv sync --locked --python 3.13
+          uv run --no-sync python --version
+          uv run --no-sync pytest --cov-fail-under=100
+          uv run --no-sync llm-cost models --json
+          uv run --no-sync llm-cost compare --input 2000 --output 500 --csv
+
+      - name: Validate Python 3.14
+        if: ${{ !cancelled() }}
+        env:
+          UV_PYTHON: "3.14"
+          UV_PROJECT_ENVIRONMENT: .venv-3.14
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv python install 3.14
+          uv sync --locked --python 3.14
+          uv run --no-sync python --version
+          uv run --no-sync pytest --cov-fail-under=100
+          uv run --no-sync llm-cost models --json
+          uv run --no-sync llm-cost compare --input 2000 --output 500 --csv
+
   build:
     name: Package Validation
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    needs: [quality, tests]
+    needs: [quality, tests, macos-tests]
 
     steps:
       - name: Checkout repository
