@@ -6,6 +6,16 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
 authors = [
     { name = "Anuj Agrawal" }
 ]
@@ -21,6 +31,7 @@ keywords = [
 dependencies = []
 
 [project.urls]
+"Author Website" = "https://anujagrawal.dev"
 Homepage = "https://github.com/anujagrawal4/llm-cost-optimizer"
 Repository = "https://github.com/anujagrawal4/llm-cost-optimizer"
 Issues = "https://github.com/anujagrawal4/llm-cost-optimizer/issues"
