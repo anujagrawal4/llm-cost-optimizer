@@ -334,8 +334,8 @@ wheels = [
 ]
 
 [[package]]
-name = "llm-cost-optimizer"
-version = "0.1.0"
+name = "llm-finops"
+version = "0.1.1"
 source = { editable = "." }
 
 [package.dev-dependencies]

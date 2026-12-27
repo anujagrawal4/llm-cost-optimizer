@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/anujagrawal4/llm-cost-optimizer/actions/workflows/ci.yml/badge.svg)](https://github.com/anujagrawal4/llm-cost-optimizer/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
-![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Version](https://img.shields.io/badge/version-0.1.1-blue)
 ![Dependencies](https://img.shields.io/badge/runtime_dependencies-zero-brightgreen)
 
 **Estimate, compare and optimize LLM API costs across multiple AI providers.**

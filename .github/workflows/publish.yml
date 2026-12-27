@@ -1,0 +1,115 @@
+name: Publish to PyPI
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Package version to publish"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pypi-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and validate distribution
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+
+      - name: Install Python
+        run: uv python install 3.14
+
+      - name: Install locked dependencies
+        run: uv sync --locked --python 3.14
+
+      - name: Validate package identity
+        env:
+          EXPECTED_VERSION: ${{ inputs.version }}
+        run: |
+          uv run --no-sync python - <<'PY'
+          import os
+          import tomllib
+          from pathlib import Path
+
+          project = tomllib.loads(
+              Path("pyproject.toml").read_text()
+          )["project"]
+
+          if project["name"] != "llm-finops":
+              raise SystemExit("Unexpected package name")
+
+          if project["version"] != os.environ["EXPECTED_VERSION"]:
+              raise SystemExit("Requested version differs from package version")
+
+          print("Validated:", project["name"], project["version"])
+          PY
+
+      - name: Validate formatting
+        run: uv run --no-sync ruff format --check src tests examples
+
+      - name: Validate code quality
+        run: uv run --no-sync ruff check src tests examples
+
+      - name: Validate type safety
+        run: uv run --no-sync mypy src tests examples
+
+      - name: Execute automated tests
+        run: uv run --no-sync pytest --cov-fail-under=100
+
+      - name: Build distributions
+        run: uv build --python 3.14
+
+      - name: Validate isolated installation
+        run: |
+          uv venv --python 3.14 .wheel-test
+          uv pip install --python .wheel-test/bin/python dist/*.whl
+          .wheel-test/bin/llm-cost models --json
+          .wheel-test/bin/python -c "import llm_cost_optimizer"
+
+      - name: Upload validated distributions
+        uses: actions/upload-artifact@v5
+        with:
+          name: python-distributions
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish llm-finops to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    environment:
+      name: pypi
+      url: https://pypi.org/project/llm-finops/
+
+    permissions:
+      id-token: write
+
+    steps:
+      - name: Download validated distributions
+        uses: actions/download-artifact@v6
+        with:
+          name: python-distributions
+          path: dist/
+
+      - name: Publish to PyPI using Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@release/v1

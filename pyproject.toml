@@ -1,6 +1,6 @@
 [project]
-name = "llm-cost-optimizer"
-version = "0.1.0"
+name = "llm-finops"
+version = "0.1.1"
 description = "Compare, estimate, and optimize LLM API costs across multiple AI providers."
 readme = "README.md"
 license = "MIT"
@@ -58,3 +58,6 @@ branch = true
 
 [project.scripts]
 llm-cost = "llm_cost_optimizer.cli:main"
+
+[tool.uv.build-backend]
+module-name = "llm_cost_optimizer"

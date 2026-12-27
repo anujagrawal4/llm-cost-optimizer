@@ -14,7 +14,15 @@ The project follows Semantic Versioning.
 - Configurable pricing catalogs
 - Budget-aware model selection
 
-## [0.1.0] - Unreleased
+## [0.1.1] - Unreleased
+
+### Changed
+
+- Adopted llm-finops as the Python distribution name.
+- Preserved the existing Python import and CLI interfaces.
+- Configured explicit Python module packaging.
+
+## [0.1.0] - 2026-12-27
 
 ### Added
 
