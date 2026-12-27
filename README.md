@@ -87,7 +87,7 @@ The bundled catalog was last reviewed on December 27, 2026.
 Pricing is maintained as an offline snapshot. Future provider changes
 require catalog updates unless already represented in the pricing rules.
 
-See [Pricing methodology](docs/PRICING.md).
+See [Pricing methodology](https://github.com/anujagrawal4/llm-cost-optimizer/blob/main/docs/PRICING.md).
 
 ## Installation
 
@@ -317,7 +317,7 @@ The calculation engine operates independently of provider-specific
 pricing rules. The CLI reuses the same calculation and optimization
 functions exposed through the Python SDK.
 
-See [Architecture documentation](docs/ARCHITECTURE.md).
+See [Architecture documentation](https://github.com/anujagrawal4/llm-cost-optimizer/blob/main/docs/ARCHITECTURE.md).
 
 ## Development
 

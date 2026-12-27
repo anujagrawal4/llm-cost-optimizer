@@ -14,6 +14,21 @@ The project follows Semantic Versioning.
 - Configurable pricing catalogs
 - Budget-aware model selection
 
+## [0.1.4] - 2026-12-27
+
+### Fixed
+
+- Corrected architecture documentation links on PyPI.
+- Corrected pricing methodology links on PyPI.
+
+### Added
+
+- Automated README compatibility regression tests.
+- Documentation file existence checks.
+- Package installation command validation.
+
+No changes to runtime behavior or public interfaces.
+
 ## [0.1.3] - 2026-12-27
 
 ### Added
