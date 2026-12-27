@@ -53,3 +53,6 @@ strict = true
 [tool.coverage.run]
 source = ["llm_cost_optimizer"]
 branch = true
+
+[project.scripts]
+llm-cost = "llm_cost_optimizer.cli:main"
