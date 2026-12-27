@@ -382,3 +382,24 @@ This independent project is unaffiliated with the listed AI providers.
 All pricing estimates are informational. Verify current provider pricing
 and workload-specific requirements before making financial or
 architectural decisions.
+
+## Contributing
+
+Contributions are welcome.
+
+Please review the [contribution guidelines](CONTRIBUTING.md)
+before submitting a pull request.
+
+## Security
+
+For vulnerability reporting, see the [security policy](SECURITY.md).
+
+## Changelog
+
+See the [changelog](CHANGELOG.md) for release history.
+
+## License
+
+Distributed under the [MIT License](LICENSE).
+
+Copyright (c) 2026 Anuj Agrawal.

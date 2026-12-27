@@ -3,6 +3,8 @@ name = "llm-cost-optimizer"
 version = "0.1.0"
 description = "Compare, estimate, and optimize LLM API costs across multiple AI providers."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [
     { name = "Anuj Agrawal" }

@@ -1,0 +1,47 @@
+# Changelog
+
+All significant changes to this project are documented here.
+
+The project follows Semantic Versioning.
+
+## [Unreleased]
+
+### Planned
+
+- Additional model coverage
+- Cached token pricing
+- Batch API pricing
+- Configurable pricing catalogs
+- Budget-aware model selection
+
+## [0.1.0] - Unreleased
+
+### Added
+
+- Immutable pricing and token usage data models.
+- Decimal-based cost estimation.
+- OpenAI, Anthropic and Google pricing support.
+- Date-aware pricing snapshots.
+- Scheduled pricing transitions.
+- Single and multiple request estimation.
+- Daily, monthly and annual cost projections.
+- Model comparison and deterministic ranking.
+- Baseline-aware cost optimization.
+- Absolute and percentage savings calculations.
+- Public Python SDK.
+- Command-line interface.
+- JSON and CSV reporting.
+- Enterprise workload examples.
+- Automated test suite.
+- Strict static type checking.
+- Cross-platform CI configuration.
+- Wheel and source distribution packaging.
+- Architecture and pricing documentation.
+
+### Known limitations
+
+- Pricing updates are manually maintained.
+- Cost projections assume constant usage and pricing.
+- Token counts are supplied by the caller.
+- Model quality and latency are outside the optimization algorithm.
+- Cached tokens and batch discounts are excluded.
