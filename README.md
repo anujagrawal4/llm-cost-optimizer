@@ -4,7 +4,7 @@
 [![PyPI](https://img.shields.io/pypi/v/llm-finops)](https://pypi.org/project/llm-finops/)
 [![Python](https://img.shields.io/pypi/pyversions/llm-finops)](https://pypi.org/project/llm-finops/)
 [![Downloads](https://img.shields.io/pypi/dm/llm-finops)](https://pypi.org/project/llm-finops/)
-[![License](https://img.shields.io/github/license/anujagrawal4/llm-cost-optimizer)](LICENSE)
+[![License](https://img.shields.io/github/license/anujagrawal4/llm-cost-optimizer)](https://github.com/anujagrawal4/llm-cost-optimizer/blob/main/LICENSE)
 ![Dependencies](https://img.shields.io/badge/runtime_dependencies-zero-brightgreen)
 
 **Estimate, compare and optimize LLM API costs across multiple AI providers.**
@@ -417,19 +417,19 @@ architectural decisions.
 
 Contributions are welcome.
 
-Please review the [contribution guidelines](CONTRIBUTING.md)
+Please review the [contribution guidelines](https://github.com/anujagrawal4/llm-cost-optimizer/blob/main/CONTRIBUTING.md)
 before submitting a pull request.
 
 ## Security
 
-For vulnerability reporting, see the [security policy](SECURITY.md).
+For vulnerability reporting, see the [security policy](https://github.com/anujagrawal4/llm-cost-optimizer/blob/main/SECURITY.md).
 
 ## Changelog
 
-See the [changelog](CHANGELOG.md) for release history.
+See the [changelog](https://github.com/anujagrawal4/llm-cost-optimizer/blob/main/CHANGELOG.md) for release history.
 
 ## License
 
-Distributed under the [MIT License](LICENSE).
+Distributed under the [MIT License](https://github.com/anujagrawal4/llm-cost-optimizer/blob/main/LICENSE).
 
 Copyright (c) 2026 Anuj Agrawal.
