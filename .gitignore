@@ -29,3 +29,17 @@ coverage.xml
 # OS
 .DS_Store
 Thumbs.db
+
+# Build and distribution artifacts
+dist/
+build/
+*.egg-info/
+.wheel-test/
+
+# Generated reports
+reports/
+coverage.json
+.junit.xml
+
+# Local development caches
+.uv-cache/
