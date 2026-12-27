@@ -14,6 +14,13 @@ The project follows Semantic Versioning.
 - Configurable pricing catalogs
 - Budget-aware model selection
 
+## [0.1.2] - 2026-12-27
+
+### Fixed
+
+- Fixed broken documentation links on the PyPI project page.
+- Replaced relative README links with absolute GitHub URLs for contribution guidelines, security policy, changelog and license.
+
 ## [0.1.1] - 2026-12-27
 
 ### Added
