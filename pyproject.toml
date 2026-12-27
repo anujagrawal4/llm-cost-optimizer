@@ -1,6 +1,6 @@
 [project]
 name = "llm-finops"
-version = "0.1.2"
+version = "0.1.3"
 description = "Compare, estimate, and optimize LLM API costs across multiple AI providers."
 readme = "README.md"
 license = "MIT"

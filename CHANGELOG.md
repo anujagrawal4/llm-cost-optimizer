@@ -14,6 +14,21 @@ The project follows Semantic Versioning.
 - Configurable pricing catalogs
 - Budget-aware model selection
 
+## [0.1.3] - 2026-12-27
+
+### Added
+
+- Explicit Python 3.11 through 3.14 compatibility classifiers.
+- Author website in PyPI project metadata.
+- Developer audience and platform classifiers.
+
+### Changed
+
+- Removed the download statistics badge pending reliable reporting.
+- Improved package metadata and documentation presentation.
+
+No changes to runtime behavior or public interfaces.
+
 ## [0.1.2] - 2026-12-27
 
 ### Fixed

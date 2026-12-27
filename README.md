@@ -3,7 +3,6 @@
 [![CI](https://github.com/anujagrawal4/llm-cost-optimizer/actions/workflows/ci.yml/badge.svg)](https://github.com/anujagrawal4/llm-cost-optimizer/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/llm-finops)](https://pypi.org/project/llm-finops/)
 [![Python](https://img.shields.io/pypi/pyversions/llm-finops)](https://pypi.org/project/llm-finops/)
-[![Downloads](https://img.shields.io/pypi/dm/llm-finops)](https://pypi.org/project/llm-finops/)
 [![License](https://img.shields.io/github/license/anujagrawal4/llm-cost-optimizer)](https://github.com/anujagrawal4/llm-cost-optimizer/blob/main/LICENSE)
 ![Dependencies](https://img.shields.io/badge/runtime_dependencies-zero-brightgreen)
 
