@@ -11,6 +11,7 @@ from llm_cost_optimizer import (
     get_catalog,
     optimize_cost,
 )
+from llm_cost_optimizer.reporting import to_csv
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -42,7 +43,15 @@ def build_parser() -> argparse.ArgumentParser:
             help="Pricing date in YYYY-MM-DD format.",
         )
 
-        command.add_argument(
+        output_format = command.add_mutually_exclusive_group()
+
+        output_format.add_argument(
+            "--csv",
+            action="store_true",
+            help="Return spreadsheet-compatible CSV.",
+        )
+
+        output_format.add_argument(
             "--json",
             action="store_true",
             help="Return machine-readable JSON.",
@@ -198,6 +207,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.json:
         print(json.dumps(data, indent=2))
+    elif args.csv:
+        print(to_csv(data), end="")
     else:
         display_results(data)
 
